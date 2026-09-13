@@ -1,15 +1,16 @@
 {
-  "name": "backend",
+  "name": "ai-knowledge-workspace-backend",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["ai", "knowledge-base", "document-management", "express", "mongodb", "rag"],
+  "author": "Rishika Agarwal",
   "license": "ISC",
-  "description": "",
+  "description": "REST API backend for the AI Knowledge Workspace, built with Node.js, Express and MongoDB.",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
