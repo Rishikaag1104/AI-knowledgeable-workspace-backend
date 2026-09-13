@@ -1,69 +1,125 @@
 # AI Knowledge Workspace — Backend
 
-Backend API for the **AI Knowledge Workspace**, an AI-powered document knowledge platform.
+Backend API for the **AI Knowledge Workspace**, a document-based knowledge platform being developed toward an AI-powered RAG application.
 
-The backend is being developed to handle document ingestion, text extraction, knowledge retrieval, and AI-powered question answering with source-aware responses.
+## Overview
 
-## Planned Architecture
+The backend currently provides REST APIs for:
+
+- Document creation and listing
+- Document file uploads
+- Workspace insights
+- Chat interactions backed by stored documents
+- MongoDB persistence
+
+The codebase currently uses **Node.js, Express, MongoDB and Mongoose**. AI/RAG capabilities are planned as the project evolves.
+
+## Architecture
 
 ```text
 React Frontend
       ↓
-REST API
+REST API (Express.js)
       ↓
-FastAPI Backend
+MongoDB / Mongoose
       ↓
-Document Processing → Chunking → Embeddings → Vector Search
-                                      ↓
-                                  LLM / RAG
-                                      ↓
-                              Answer + Citations
+Documents + Chat History
+      ↓
+Future: Text Processing → Embeddings → Vector Search → LLM / RAG
 ```
 
-## Current Development
+## API Endpoints
 
-The backend currently contains the initial API foundation and is being expanded incrementally as the AI engineering project progresses.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Check backend status |
+| GET | `/api/documents` | List stored documents |
+| POST | `/api/documents` | Create a document record |
+| POST | `/api/documents/upload` | Upload a document file |
+| GET | `/api/insights` | Return workspace document insights |
+| POST | `/api/chat` | Send a question and receive a response |
 
-Planned capabilities include:
+## Tech Stack
 
-- Document upload and validation
-- PDF/text extraction
-- Text chunking and preprocessing
-- Embedding generation
-- Vector database integration
-- Retrieval-Augmented Generation (RAG)
-- AI question answering with source citations
-- Conversation and document history
-- Dockerized deployment
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** MongoDB
+- **ODM:** Mongoose
+- **File Uploads:** Multer
+- **Environment Variables:** dotenv
+- **API Integration:** REST / JSON
+- **AI Integration:** OpenAI SDK foundation
 
-## Local Development
+## Project Structure
 
-Create and activate a virtual environment:
+```text
+.
+├── models/
+│   ├── Document.js
+│   └── Chat.js
+├── routes/
+│   ├── docRoutes.js
+│   ├── chat.js
+│   └── insights.js
+├── server.js
+├── package.json
+└── .env.example
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- npm
+- MongoDB connection string
+
+### Installation
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+git clone https://github.com/Rishikaag1104/AI-knowledgeable-workspace-backend.git
+cd AI-knowledgeable-workspace-backend
+npm install
 ```
 
-Install dependencies:
+Create a `.env` file using `.env.example` as a reference:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=5000
+OPENAI_API_KEY=your_openai_api_key
+```
+
+Never commit real credentials or API keys.
+
+### Run Locally
 
 ```bash
-pip install -r requirements.txt
+npm run dev
 ```
 
-Start the API:
+The API runs on the configured port, using port `5000` by default.
+
+### Production Start
 
 ```bash
-uvicorn main:app --reload
+npm start
 ```
 
-The API will be available at `http://127.0.0.1:8000`.
+## Current Status
 
-Interactive API documentation is available at `/docs` when the FastAPI application is running.
+🚧 **In active development**
 
-## Project Direction
+The current implementation establishes the backend foundation. The next development stages are focused on turning uploaded documents into searchable knowledge through:
 
-This repository is part of an ongoing **Enterprise AI Knowledge Platform** project focused on practical AI engineering: API development, document processing, RAG pipelines, vector search, LLM integration, and production-oriented deployment.
+1. Document text extraction
+2. Chunking and preprocessing
+3. Embedding generation
+4. Vector search
+5. Retrieval-Augmented Generation (RAG)
+6. Source-aware AI responses
+
+These capabilities are **planned and are not yet represented as fully implemented features**.
 
 ## Author
 
